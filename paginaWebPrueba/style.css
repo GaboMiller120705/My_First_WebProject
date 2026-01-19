@@ -1,0 +1,307 @@
+/* ---------------- RESET ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------------- VARIABLES ---------------- */
+:root {
+    --color-bg: #f4f4f4;
+    --color-text: #333;
+    --color-primary: #222;
+    --color-secondary: #ff9900;
+    --color-white: #fff;
+    --radius: 8px;
+    --transition: 0.3s ease;
+    --font-main: Arial, sans-serif;
+}
+
+/* ---------------- BASE ---------------- */
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+/* ---------------- NAV ---------------- */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--color-white);
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    transition: background var(--transition);
+}
+
+nav a:hover {
+    background-color: var(--color-secondary);
+}
+
+/* ---------------- MAIN ---------------- */
+main {
+    padding: 40px;
+    text-align: center;
+}
+
+main h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+main p {
+    max-width: 600px;
+    margin: auto;
+    font-size: 1.1rem;
+}
+
+ol {
+    text-align: center;
+    max-width: 600px;          /* mismo ancho que los párrafos */
+    margin: 20px auto;         /* centrado con espacio arriba/abajo */
+    padding-left: 20px;        /* sangría para los números */
+    font-size: 1.1rem;         /* igual que main p */
+    line-height: 1.6;          /* misma altura de línea */
+    color: var(--color-text);  /* color de texto consistente */
+    text-align: left;          /* alineación natural */
+}
+
+ol li {
+    margin-bottom: 15px;       /* espacio entre elementos */
+}
+
+
+/* ---------------- FOOTER ---------------- */
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+/* ---------------- GALERÍA ---------------- */
+.galeria {
+    padding: 2rem;
+    text-align: center;
+}
+
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.grid-galeria img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.grid-galeria img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ---------------- VIDEO ---------------- */
+.video {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+}
+
+.video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+}
+
+/* ---------------- FORMULARIO ---------------- */
+form {
+    max-width: 600px;
+    margin: 40px auto;
+    background: var(--color-white);
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+fieldset {
+    border: none;
+    margin-bottom: 20px;
+}
+
+legend {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    text-align: left;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    transition: border var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-secondary);
+    outline: none;
+}
+
+input[type="radio"], input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+button:hover {
+    background-color: #e68a00;
+}
+
+button[type="reset"] {
+    background-color: #ccc;
+    color: var(--color-text);
+    margin-right: 10px;
+}
+
+button[type="reset"]:hover {
+    background-color: #999;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+    header h1 { font-size: 1.6rem; }
+    nav ul { flex-direction: column; align-items: center; }
+    main { padding: 20px; }
+    main h2 { font-size: 1.5rem; }
+    form { padding: 15px; }
+}
+
+@media (max-width: 480px) {
+    header { padding: 15px; }
+    header h1 { font-size: 1.3rem; }
+    nav a { font-size: 0.9rem; padding: 6px 10px; }
+    main h2 { font-size: 1.2rem; }
+    main p { font-size: 1rem; }
+    footer { font-size: 0.8rem; padding: 10px; }
+    form { margin: 20px auto; }
+}
+.tabla-productos {
+  width: 100%;
+  max-width: 1000px;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.tabla-productos thead {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.tabla-productos th,
+.tabla-productos td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.tabla-productos tbody tr:hover {
+  background: #fafafa;
+}
+
+.prod-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid #ddd;
+}
+
+/* Responsive: convertir en tarjetas en móviles */
+@media (max-width: 720px) {
+  .tabla-productos thead {
+    display: none;
+  }
+  .tabla-productos,
+  .tabla-productos tbody,
+  .tabla-productos tr,
+  .tabla-productos td {
+    display: block;
+    width: 100%;
+  }
+  .tabla-productos tr {
+    margin-bottom: 16px;
+    border: 1px solid #eee;
+    border-radius: var(--radius);
+    padding: 10px;
+  }
+  .tabla-productos td {
+    border: none;
+    padding: 8px 10px;
+  }
+  .tabla-productos td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: bold;
+    color: var(--color-text);
+    margin-bottom: 4px;
+  }
+  .prod-img {
+    width: 100%;
+    height: 180px;
+  }
+}
